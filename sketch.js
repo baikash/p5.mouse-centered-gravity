@@ -9,10 +9,22 @@ let balls = [];
 let gravity = 1;
 
 // setup
+var cnv;
+
+function centerCanvas() {
+  var x = (windowWidth - width) / 2;
+  var y = (windowHeight - height) / 2;
+  cnv.position(x, y);
+}
+
+function windowResized() {
+  centerCanvas();
+}
 
 function setup() {
+  cnv = createCanvas(4096, 4096);
+  centerCanvas();
   frameRate(120);
-  createCanvas(4096, 4096);
   gravity = 0.5;
   background(0);
   gravityPoint = createVector(width / 2, height / 2);
@@ -51,7 +63,7 @@ function checkGravity(ball, point) {
 
 //animation loop
 function draw() {
-  background(0);
+  background(0, 0, 0, 128);
   for (var i = 0; i < balls.length; i++) {
     let ball = balls[i];
     let distanceSquared = getDistanceSquared(

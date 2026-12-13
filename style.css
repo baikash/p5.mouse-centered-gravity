@@ -6,6 +6,7 @@ html {
 body {
   margin: 0;
   display: flex;
+  background-color: navy;
 
   justify-content: center;
   align-items: center;
@@ -13,5 +14,3 @@ body {
   position: fixed;
   cursor: pointer;
 }
-
-
